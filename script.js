@@ -313,3 +313,56 @@ themeToggleBtn.addEventListener("click", () => {
   themeToggleBtn.textContent = isDark ? "☀" : "☾";
   localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
 });
+// ==================== NÚT FOLLOW / FOLLOWING ====================
+const followBtn = document.getElementById("follow-btn");
+
+if (followBtn) {
+  followBtn.addEventListener("click", () => {
+    const isFollowing = followBtn.classList.toggle("following");
+    followBtn.textContent = isFollowing ? "Following" : "Follow";
+  });
+}
+// ==================== DYNAMIC GRADIENT GLOW THEO TỪNG TRACK ====================
+const trackGlowColors = [
+  "rgba(255, 179, 217, 0.30)", // Track 1: Hồng pastel
+  "rgba(186, 164, 255, 0.30)", // Track 2: Tím lavender
+  "rgba(147, 232, 206, 0.30)", // Track 3: Xanh mint
+  "rgba(255, 224, 150, 0.30)", // Track 4: Vàng kem
+  "rgba(160, 210, 255, 0.30)", // Track 5: Xanh da trời nhạt
+  "rgba(255, 183, 178, 0.30)"  // Track 6: Cam đào pastel
+];
+
+const playerShellEl = document.querySelector(".player-shell");
+const allTrackBtns = document.querySelectorAll(".track-item");
+
+function applyTrackGlow(index) {
+  if (!playerShellEl) return;
+  const color = trackGlowColors[index] || trackGlowColors[0];
+  playerShellEl.style.setProperty("--track-glow", color);
+}
+
+// Đổi màu khi bấm trực tiếp vào từng bài
+allTrackBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const idx = Number(btn.getAttribute("data-index")) || 0;
+    applyTrackGlow(idx);
+  });
+});
+
+// Đồng bộ màu luôn khi bấm nút Next / Prev / Play / Footer Pager
+["prev-track-btn", "next-track-btn", "play-toggle-btn", "footer-prev", "footer-next"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("click", () => {
+      setTimeout(() => {
+        const activeBtn = document.querySelector(".track-item.active");
+        if (activeBtn) {
+          applyTrackGlow(Number(activeBtn.getAttribute("data-index")) || 0);
+        }
+      }, 20);
+    });
+  }
+});
+
+// Áp dụng màu cho Track 1 ngay khi mở trang
+applyTrackGlow(0);
