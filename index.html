@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio — Nguyễn Vũ Ngọc Linh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="on-cover">
+
+  <!-- ==================== TRANG BÌA (COVER Y2K) ==================== -->
+  <section id="cover-screen" class="cover-screen">
+    <img src="PNG/anhnen.png" alt="Nền Digital Portfolio" class="cover-bg" />
+
+    <!-- Tai nghe chuyển động nhẹ hình vòng cung -->
+    <img src="PNG/tainghe.png" alt="Tai nghe" class="cover-headphone" />
+
+    <!-- 3 nốt nhạc đung đưa lệch nhịp -->
+    <img src="PNG/notnhac1.png" alt="Nốt nhạc 1" class="cover-note note-1" />
+    <img src="PNG/notnhac2.png" alt="Nốt nhạc 2" class="cover-note note-2" />
+    <img src="PNG/notnhac3.png" alt="Nốt nhạc 3" class="cover-note note-3" />
+
+    <!-- Nút PLAY kiểu bắt đầu phát nhạc -->
+    <button id="start-btn" class="cover-start-btn" type="button">
+     
+      <span class="play-icon" aria-hidden="true">▶</span>
+      <span>PLAY</span>
+    </button>
+   <div class="cover-copyright">© 2026 NGUYỄN VŨ NGỌC LINH ·</div>
+  </section>
+
+  <!-- ==================== THANH TOPBAR (LUÔN HIỆN CẢ Ở TRANG BÌA) ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#intro" class="brand">
+        <img src="PNG/vnu.png" alt="Logo VNU" class="brand-logo" />
+        <span>Ngọc Linh</span>
+      </a>
+
+      <!-- Mặc định bị ẩn khi đang ở trang bìa -->
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a href="#intro" class="nav-link active">Giới thiệu</a>
+        <a href="#goals" class="nav-link">Mục tiêu</a>
+        <a href="#playlist" class="nav-link">Dự án</a>
+        <a href="#outro" class="nav-link">Tổng kết</a>
+      </nav>
+
+      <!-- Duy nhất 1 nút Xuất PDF + 1 nút Dark Mode -->
+      <div class="topbar-actions">
+        <button id="theme-toggle-btn" class="theme-btn" title="Chuyển chế độ Sáng / Tối">☾</button>
+        <button id="print-btn" class="pdf-btn" title="Xuất PDF / In trang">↓ Xuất PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PHẦN 1: GIỚI THIỆU BẢN THÂN (VIBE PHÁT NHẠC) ==================== -->
+    <section id="intro" class="hero-section">
+      <div class="container hero-player-grid">
+
+        <!-- CỘT TRÁI: THẺ NGHỆ SĨ / NOW PLAYING CARD -->
+        <div class="artist-card">
+          <div class="artist-card-top">
+            <span class="now-dot"></span>
+            <span class="now-text">NOW PLAYING · ARTIST PROFILE</span>
+          </div>
+
+          <div class="artist-cover-wrap">
+            <img src="PNG/avt3.png" alt="Nguyễn Vũ Ngọc Linh" class="artist-cover-img" />
+          </div>
+
+          <div class="artist-title-block">
+            <h3>Nguyễn Vũ Ngọc Linh</h3>
+            <p>VNU-SIS · Quản trị thương hiệu</p>
+          </div>
+
+          <div class="mini-progress-wrap">
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill"></div>
+            </div>
+            <div class="mini-time-row">
+              <span>25091309</span>
+              <span>VNU 10001 QHK2</span>
+            </div>
+          </div>
+
+          <div class="mini-controls">
+            <a href="#goals" class="mini-ctrl-btn" title="Xem Mục tiêu">⏮</a>
+            <a href="#playlist" class="mini-ctrl-btn mini-play-btn" title="Bắt đầu nghe Playlist 6 bài">▶</a>
+            <a href="#outro" class="mini-ctrl-btn" title="Đến Lời kết">⏭</a>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: KHUNG GIỚI THIỆU (BIO CARD) -->
+        <div class="bio-card">
+          <span class="bio-badge">✦ KIẾN TẠO THƯƠNG HIỆU SỐ</span>
+          <h1 class="bio-name">NGUYỄN VŨ NGỌC LINH</h1>
+          <p class="bio-tagline">“Tư duy sáng tạo – Hình ảnh nhất quán – Ứng dụng số có trách nhiệm”</p>
+
+          <p class="bio-text">
+            Chào thầy/cô và các bạn! Mình là sinh viên năm nhất chuyên ngành <strong>Quản trị thương hiệu</strong> tại <strong>Trường Khoa học Liên ngành &amp; Nghệ thuật, ĐHQGHN (VNU-SIS)</strong>.
+          </p>
+          <p class="bio-text">
+            Lấy cảm hứng từ giao diện một <strong>Album nhạc Pastel</strong>, Digital Portfolio này là nơi mình lưu trữ trọn vẹn <strong>6 bài tập thực hành</strong> trong học phần Nhập môn Công nghệ số &amp; Trí tuệ Nhân tạo — từ tổ chức dữ liệu, tra cứu học thuật đến sáng tạo nội dung đa phương tiện và sử dụng AI minh bạch.
+          </p>
+
+          <div class="bio-stats-row">
+            <div class="bio-stat-box">
+              <span class="stat-label">Mã sinh viên</span>
+              <span class="stat-value">25091309</span>
+            </div>
+            <div class="bio-stat-box">
+              <span class="stat-label">Chuyên ngành</span>
+              <span class="stat-value">Quản trị thương hiệu</span>
+            </div>
+            <div class="bio-stat-box">
+              <span class="stat-label">Học phần</span>
+              <span class="stat-value">Công nghệ số &amp; AI</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PHẦN 2: MỤC TIÊU (RIÊNG BIỆT) ==================== -->
+    <section id="goals" class="goals-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Định hướng học phần</span>
+          <h2>Mục tiêu <em>Học tập</em></h2>
+          <p>Những năng lực cốt lõi mình hướng tới khi thực hiện Digital Portfolio này.</p>
+        </div>
+
+        <div class="goals-grid">
+          <div class="goal-box">
+            <span class="goal-num">01</span>
+            <h3>Hiểu &amp; Kiểm soát AI</h3>
+            <p>Hiểu đúng nguyên lý của công cụ AI để khai thác chủ động, viết prompt chính xác và có kiểm soát.</p>
+          </div>
+          <div class="goal-box">
+            <span class="goal-num">02</span>
+            <h3>Tổ chức dữ liệu khoa học</h3>
+            <p>Rèn luyện thói quen phân loại tệp tin, lưu trữ đám mây và tra cứu thông tin học thuật hệ thống.</p>
+          </div>
+          <div class="goal-box">
+            <span class="goal-num">03</span>
+            <h3>Tư duy sáng tạo số</h3>
+            <p>Kết hợp công cụ số và thẩm mỹ cá nhân vào thiết kế truyền thông &amp; xây dựng thương hiệu.</p>
+          </div>
+          <div class="goal-box">
+            <span class="goal-num">04</span>
+            <h3>Sử dụng AI có trách nhiệm</h3>
+            <p>Minh bạch khi trích dẫn, tôn trọng bản quyền và luôn kiểm chứng nguồn tin trước khi sử dụng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHẦN 3: NỘI DUNG (PLAYLIST 6 TRACK) ==================== -->
+    <section id="playlist" class="playlist-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Album thực hành · 06 Tracks</span>
+          <h2>Nội dung <em>Portfolio</em></h2>
+          <p>Bấm chọn từng Track ở danh sách bên trái (hoặc dùng nút điều khiển) để xem chi tiết từng bài tập.</p>
+        </div>
+
+        <div class="player-shell">
+          <!-- CỘT TRÁI: TRÌNH PHÁT NHẠC / PLAYLIST -->
+          <aside class="player-sidebar">
+            <div class="album-cover-wrap">
+              <img src="PNG/banh1.png" alt="Ảnh bìa Tệp tin &amp; Thư mục" class="album-cover" />
+              <div class="album-info">
+                <p class="album-label">Now Playing</p>
+                <h3 id="now-playing-title">Track 01 · Tệp tin &amp; Thư mục</h3>
+                <p class="album-artist">Nguyễn Vũ Ngọc Linh · 25091309</p>
+              </div>
+            </div>
+
+            <div class="player-progress">
+              <div class="progress-bar-bg">
+                <div id="track-progress" class="progress-bar-fill"></div>
+              </div>
+              <div class="progress-time">
+                <span id="track-current-label">01 / 06</span>
+                <span>Portfolio Album</span>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button id="prev-track-btn" class="ctrl-btn" title="Track trước">⏮</button>
+              <button id="play-toggle-btn" class="ctrl-btn play-btn" title="Chuyển nhanh Track kế">▶</button>
+              <button id="next-track-btn" class="ctrl-btn" title="Track sau">⏭</button>
+            </div>
+
+           
+
+            <!-- Danh sách 6 Track kèm ảnh bánh -->
+            <ul class="track-list" role="tablist" aria-label="Danh sách 6 bài tập">
+              <li>
+                <button class="track-item active" data-index="0" role="tab" aria-selected="true">
+                  <span class="track-indicator">
+                    <span class="track-num">1</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh1.png" alt="Bài 1" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Thao tác cơ bản với tệp tin và thư mục</span>
+                    <span class="track-sub">Track 01 · Tổ chức dữ liệu</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button class="track-item" data-index="1" role="tab" aria-selected="false">
+                  <span class="track-indicator">
+                    <span class="track-num">2</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh2.png" alt="Bài 2" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Tìm kiếm và đánh giá thông tin học tập</span>
+                    <span class="track-sub">Track 02 · Tra cứu học thuật</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button class="track-item" data-index="2" role="tab" aria-selected="false">
+                  <span class="track-indicator">
+                    <span class="track-num">3</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh3.png" alt="Bài 3" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Viết prompt hiệu quả cho tác vụ học tập</span>
+                    <span class="track-sub">Track 03 · Ứng dụng AI</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button class="track-item" data-index="3" role="tab" aria-selected="false">
+                  <span class="track-indicator">
+                    <span class="track-num">4</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh4.png" alt="Bài 4" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Sử dụng công cụ hợp tác trực tuyến nhóm</span>
+                    <span class="track-sub">Track 04 · Làm việc nhóm</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button class="track-item" data-index="4" role="tab" aria-selected="false">
+                  <span class="track-indicator">
+                    <span class="track-num">5</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh5.png" alt="Bài 5" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Sáng tạo nội dung số đa phương tiện</span>
+                    <span class="track-sub">Track 05 · Thiết kế &amp; Media</span>
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button class="track-item" data-index="5" role="tab" aria-selected="false">
+                  <span class="track-indicator">
+                    <span class="track-num">6</span>
+                    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <img src="PNG/banh6.png" alt="Bài 6" class="track-thumb" />
+                  <span class="track-meta">
+                    <span class="track-name">Sử dụng AI có trách nhiệm trong học tập</span>
+                    <span class="track-sub">Track 06 · Đạo đức số</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- CỘT PHẢI: CHI TIẾT NỘI DUNG TRACK -->
+          <div class="player-content">
+            <div class="track-header">
+              <span id="detail-badge" class="track-badge">Track 01 / 06</span>
+              <h3 id="detail-title" class="detail-title">Thao tác cơ bản với tệp tin và thư mục</h3>
+            </div>
+
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" data-tab="muc-tieu">Mục tiêu &amp; Bài học</button>
+              <button class="sub-tab" data-tab="quy-trinh">Quy trình thực hiện</button>
+              <button class="sub-tab" data-tab="minh-chung">Sản phẩm &amp; Minh chứng</button>
+            </div>
+
+            <div id="detail-body" class="detail-body"></div>
+
+            <div class="detail-footer">
+              <button id="footer-prev" class="pager-btn">← Bài trước</button>
+              <span id="footer-counter" class="footer-counter">Track 1 / 6</span>
+              <button id="footer-next" class="pager-btn">Bài sau →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHẦN 4: LỜI KẾT ==================== -->
+    <section id="outro" class="outro-section">
+      <div class="container outro-box">
+        <p class="eyebrow">Tổng kết &amp; Kết nối</p>
+        <h2 class="outro-title">Lời kết</h2>
+        <p class="outro-text">
+          Cảm ơn thầy/cô và bạn đã lắng nghe và xem hết 6 Track trong Digital Portfolio của mình. Học phần đã giúp mình hình thành tư duy làm việc có hệ thống, biết cách khai thác công nghệ số và AI một cách chủ động, sáng tạo và có trách nhiệm để phục vụ con đường Quản trị thương hiệu sắp tới.
+        </p>
+
+        <div class="contact-row">
+          <a href="mailto:ngvunlinh@gmail.com" class="contact-chip">✉ ngvunlinh@gmail.com</a>
+          <span class="contact-chip">🎓 VNU-SIS · Lớp VNU 10001 QHK2</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Nguyễn Vũ Ngọc Linh · Digital Portfolio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
