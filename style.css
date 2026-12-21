@@ -43,13 +43,15 @@ body {
 /* ==================== TRANG BÌA (COVER Y2K) ==================== */
 .cover-screen {
   position: fixed;
-  inset: 0;
+  top: 62px;    /* Lùi xuống khỏi thanh VNU, chữ Portfolio sẽ thoáng hơn */
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 2000;
   overflow: hidden;
   background: linear-gradient(135deg, #ffd3f5 0%, #f5e6ff 45%, #dffff6 100%);
   transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
 }
-
 .cover-screen.cover-hide {
   opacity: 0;
   transform: scale(1.03);
@@ -74,7 +76,7 @@ body {
   width: clamp(280px, 42vw, 560px);
   height: auto;
   left: 50%;
-  top: 62%;    /* Chỉ dịch tai nghe xuống */
+  top: 64%;     /* Dịch tai nghe xuống xíu nữa cho cân với chữ Portfolio */
   transform-origin: center top;
   pointer-events: none;
   filter: drop-shadow(0 18px 28px rgba(124, 108, 240, 0.22));
