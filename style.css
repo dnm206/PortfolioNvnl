@@ -646,11 +646,22 @@ body.on-cover .top-nav {
   border-bottom: 1px solid var(--border);
 }
 
+/* ==================== 2. DYNAMIC GRADIENT GLOW THEO TỪNG TRACK ==================== */
 .player-shell {
+  --track-glow: rgba(255, 182, 225, 0.28);
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 360px 1fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: stretch;                  /* Đổi start -> stretch để 2 cột cao bằng nhau */
+  border-radius: 28px;
+  padding: 20px;
+  overflow: hidden;
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+  background-image: radial-gradient(
+    circle at top left,
+    var(--track-glow),
+    transparent 58%
+  );
 }
 
 .player-sidebar {
@@ -837,12 +848,12 @@ body.on-cover .top-nav {
   border-radius: 2px;
   animation: eqBounce 0.9s ease-in-out infinite;
 }
-
-.equalizer i:nth-child(2) {
-  animation-delay: 0.2s;
-  height: 12px;
-  background: var(--purple-accent);
-}
+#playlist .container {
+  max-width: 90%;      /* Hoặc 1440px / 95% tùy độ rộng bạn thích */
+  width: 90%;
+  padding-left: 0;
+  padding-right: 0;
+} 
 
 .equalizer i:nth-child(3) {
   animation-delay: 0.4s;
@@ -1125,8 +1136,8 @@ body.dark-mode .pdf-btn {
 @media (max-width: 900px) {
   .hero-player-grid,
   .player-shell {
-    grid-template-columns: 1fr;
-  }
+  padding: 16px;
+}
   .goals-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1486,4 +1497,78 @@ body.dark-mode .player-shell {
     var(--track-glow),
     transparent 65%
   );
+}
+/* ==================== THU GỌN PLAYLIST ĐỂ HIỆN TRỌN 6 TRACK TRONG 1 MÀN HÌNH ==================== */
+.player-sidebar {
+  padding: 14px 16px !important;
+  gap: 10px !important;
+}
+
+/* Thu nhỏ phần ảnh bìa & chữ Now Playing phía trên */
+.album-cover-wrap {
+  gap: 12px !important;
+}
+
+.album-cover {
+  width: 62px !important;
+  height: 62px !important;
+  border-radius: 12px !important;
+}
+
+#now-playing-title {
+  font-size: 0.96rem !important;
+  line-height: 1.25 !important;
+}
+
+/* Thu gọn thanh tiến độ và cụm nút Play */
+.player-progress {
+  margin: 2px 0 !important;
+}
+
+.player-controls {
+  gap: 10px !important;
+  margin: 2px 0 4px !important;
+}
+
+.ctrl-btn {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 0.85rem !important;
+}
+
+.ctrl-btn.play-btn {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Ép gọn từng dòng Track để 6 bài nằm gọn cùng 1 khung */
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px !important;
+}
+
+.track-item {
+  padding: 6px 10px !important;
+  gap: 10px !important;
+}
+
+.track-thumb {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+}
+
+.track-name {
+  font-size: 0.82rem !important;
+  line-height: 1.2 !important;
+}
+
+.track-sub {
+  font-size: 0.72rem !important;
+}
+
+/* Thu gọn nhẹ đệm của cột phải để nút Bài trước / Bài sau hiện đầy đủ */
+.player-content {
+  padding: 20px 24px !important;
 }
